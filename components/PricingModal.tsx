@@ -12,7 +12,7 @@ import { PricingTable } from "@clerk/nextjs";
 
 interface PricingModalProps {
   children?: React.ReactNode;
-  reason: "credits" | "upgrade";
+  reason?: "credits" | "upgrade";
 }
 function PricingModal({ children, reason = "upgrade" }: PricingModalProps) {
   const title =
