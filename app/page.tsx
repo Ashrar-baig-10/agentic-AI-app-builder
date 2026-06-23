@@ -8,7 +8,7 @@ import { PRICING_PLANS } from "@/lib/constants";
 import { ChevronRight, CircleCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import React, { useEffect, useRef, useState } from "react";
-import { SignInButton, useAuth, useClerk } from "@clerk/nextjs";
+import { PricingTable, SignInButton, useAuth, useClerk } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
@@ -214,7 +214,8 @@ export default function Home() {
         <p className="text-gray-400 p-4">
           No credit card required. Upgrade or downgrade anytime.
         </p>
-        <ul className="flex gap-5 py-5 flex-wrap justify-center ">
+        {/* made by me */}
+        {/* <ul className="flex gap-5 py-5 flex-wrap justify-center ">
           {PRICING_PLANS.map((plans) => (
             <li
               key={plans.key}
@@ -228,9 +229,9 @@ export default function Home() {
                   <span className="bg-white text-black px-2 border-2 border-white/10 rounded-lg text-sm">
                     Active
                   </span>
-                  {/* <span className="bg-white/10 px-2 border-2 border-white/10 rounded-lg text-sm">
+                  <span className="bg-white/10 px-2 border-2 border-white/10 rounded-lg text-sm">
                     upcoming
-                  </span> */}
+                  </span>
                 </div>
                 <span className="text-white/70 py-2">{plans.description}</span>
                 <div className=" py-2 flex items-center">
@@ -254,14 +255,28 @@ export default function Home() {
                 ))}
               </ul>
               <div className="  bg-white/15 p-6 flex items-center justify-center cursor-pointer">
-                {/* <p className="text-white/85">Starts Jun 20</p> */}
+                <p className="text-white/85">Starts Jun 20</p>
                 <p className="bg-white text-black font-bold py-2 px-3 rounded-lg w-full text-center transition-all duration-100 hover:text-white hover:bg-green-400 active:scale-95 ">
                   resubscirbe
                 </p>
               </div>
             </li>
           ))}
-        </ul>
+        </ul> */}
+        {/* defalt clerk pricing table */}
+        <div className="mx-auto max-w-5xl w-[stretch] ">
+          <PricingTable
+            checkoutProps={{
+              appearance: {
+                elements: {
+                  drawerRoot: {
+                    zIndex: 2000,
+                  },
+                },
+              },
+            }}
+          />
+        </div>
       </SectionWrapper>
       <SectionWrapper
         classname="w-2xl mx-auto mb-10"
