@@ -28,7 +28,7 @@ function WorkspaceClient({
 
   const handleFilePatch = useCallback((patches: FileData) => {
     setFileData(patches);
-  });
+  }, []);
 
   const handleGenerate = useCallback(
     async (prompt: string, imageUrl?: string) => {},
@@ -49,6 +49,7 @@ function WorkspaceClient({
         onGenerate={handleGenerate}
         userid={userId}
         workspaceId={workspaceId}
+        appTitle=""
       />
       {/* <div className="flex flex-1 flex-col overflow-hidden items-center justify-center">
       </div> */}

@@ -182,7 +182,7 @@ export function CodePanel({
   const [activeTab, setActiveTab] = useState<ActiveTab>("preview");
 
   const files = fileData?.files ?? PLACEHOLDER_FILES;
-  const dependecies = {
+  const dependencies = {
     ...BASE_DEPENDENCIES,
     ...(fileData?.dependencies ?? {}),
   };
@@ -195,6 +195,7 @@ export function CodePanel({
         template="react"
         theme={dracula}
         files={files}
+        customSetup={{ dependencies }}
         options={{
           externalResources: ["https://cdn.tailwindcss.com"],
           recompileMode: "delayed",
